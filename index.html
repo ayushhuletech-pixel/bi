@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>For Niyatee</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --primary-pink: #fbc2eb;
+      --primary-purple: #a6c1ee;
+      --secondary-purple: #1d2671;
+      --text-dark: #333333;
+      --text-light: #ffffff;
+      --glass-bg: rgba(255, 255, 255, 0.15);
+      --glass-border: rgba(255, 255, 255, 0.3);
+      --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body, html {
+      font-family: 'Outfit', sans-serif;
+      color: var(--text-dark);
+      background: linear-gradient(135deg, var(--primary-pink) 0%, var(--primary-purple) 100%);
+      min-height: 100vh;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      scrollbar-width: none;
+    }
+    body::-webkit-scrollbar { display: none; }
+
+    h1.cursive-title, h2.cursive-title {
+      font-family: 'Dancing Script', cursive;
+      font-size: 3rem;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+      color: #fff;
+      text-align: center;
+    }
+
+    .app-container {
+      position: relative;
+      width: 100vw;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    /* Glassmorphism Utilities */
+    .glass-panel {
+      background: var(--glass-bg);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+      border-radius: 20px;
+      padding: 1rem 1.5rem;
+      color: #fff;
+    }
+
+    /* Glowing Button */
+    .glow-btn {
+      background: rgba(255, 255, 255, 0.25);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      color: #fff;
+      font-size: 1.1rem;
+      font-weight: 500;
+      font-family: 'Outfit', sans-serif;
+      padding: 12px 28px;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1), inset 0 0 0 transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.1);
+      margin-top: 1.5rem;
+    }
+    .glow-btn:hover {
+      background: rgba(255, 255, 255, 0.4);
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.6), inset 0 0 10px rgba(255, 255, 255, 0.3);
+      transform: translateY(-2px);
+    }
+    .glow-btn:active { transform: translateY(0); }
+
+    .page {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      max-width: 600px;
+      padding: 20px;
+      text-align: center;
+      z-index: 2;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .page.active {
+      display: flex;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Hearts Background */
+    .hearts-bg { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; overflow: hidden; }
+    .heart-particle { position: absolute; color: rgba(255, 255, 255, 0.4); animation: floatUp linear infinite; bottom: -5vh; font-size: 20px; }
+    @keyframes floatUp {
+      0% { transform: translateY(0) rotate(0deg) scale(1); opacity: 0; }
+      10% { opacity: 0.6; }
+      90% { opacity: 0.6; }
+      100% { transform: translateY(-110vh) rotate(360deg) scale(0.5); opacity: 0; }
+    }
+
+    .typewriter-cursor { display: inline-block; width: 2px; height: 1.2em; background-color: #fff; vertical-align: text-bottom; animation: blink 1s step-end infinite; margin-left: 2px; }
+    @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+    /* Page specific styles */
+    .memory-btn { background: #fff; color: var(--primary-purple); border: none; padding: 1.5rem 2rem; border-radius: 50px; font-size: 1.2rem; font-weight: bold; cursor: pointer; box-shadow: 0 10px 25px rgba(0,0,0,0.15); display: flex; align-items: center; gap: 10px; font-family: 'Outfit'; margin-bottom: 2rem; transition: transform 0.2s;}
+    .memory-btn:hover { transform: scale(1.05); }
+    
+    .chat-container { flex: 1; width: 100%; display: flex; flex-direction: column; padding: 1rem; height: 400px;}
+    .chat-messages { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 1rem; padding-right: 5px; scrollbar-width: none; }
+    .msg { padding: 10px 15px; max-width: 85%; font-size: 0.95rem; box-shadow: 0 2px 5px rgba(0,0,0,0.05); animation: popIn 0.3s ease forwards; }
+    .msg-bot { align-self: flex-start; background: rgba(253, 228, 238, 0.4); color: #fff; border-radius: 15px 15px 15px 0; }
+    .msg-user { align-self: flex-end; background: rgba(255,255,255,0.9); color: var(--secondary-purple); border-radius: 15px 15px 0 15px; }
+    @keyframes popIn { from { opacity: 0; transform: translateY(10px) scale(0.95); } to { opacity: 1; transform: translateY(0) scale(1); } }
+
+    .chat-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 1rem; }
+    .chat-action-btn { background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.4); color: #fff; padding: 8px 12px; border-radius: 20px; font-size: 0.85rem; cursor: pointer; font-family: 'Outfit'; }
+    .chat-action-btn:hover { background: rgba(255,255,255,0.3); }
+
+    .popup { position: fixed; top:0; left:0; width:100%; height:100%; background: rgba(0,0,0,0.4); backdrop-filter: blur(5px); z-index: 100; display: none; justify-content: center; align-items: center; opacity: 0; transition: opacity 0.3s; }
+
+    .cinematic-page, .scrolling-page { position: fixed; top: 0; left: 0; z-index: 6; height: 100vh; width: 100vw; overflow-y: auto; scroll-behavior: smooth; display: none; scrollbar-width: none; opacity: 0; transition: opacity 1s ease; }
+    .cinematic-page::-webkit-scrollbar, .scrolling-page::-webkit-scrollbar { display: none; }
+    .cinematic-page.active, .scrolling-page.active { display: block; opacity: 1; pointer-events: auto; }
+    
+    .cinematic-part { min-height: 50vh; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; opacity: 0; transform: scale(0.85) translateY(30px); transition: all 1.2s cubic-bezier(0.2, 0.8, 0.2, 1); color: rgba(255,255,255,0.6); font-size: 2.2rem; text-align: center; padding: 20px; font-family: 'Dancing Script', cursive; font-weight: 700; font-style: italic; }
+    .cinematic-part.visible { opacity: 1; transform: scale(1) translateY(0); color: rgba(255,255,255,1); text-shadow: 0 0 10px rgba(255,255,255,0.3), 2px 2px 4px rgba(0,0,0,0.5); }
+    
+    .spotlight { background: radial-gradient(circle at center, rgba(255,255,255,0.12) 0%, transparent 60%); }
+    
+    .glowing-you { font-size: 5.5rem; font-family: 'Outfit'; font-weight: 700; color: #fff; text-shadow: 0 0 20px #fbc2eb, 0 0 40px #a6c1ee; animation: pulseGlow 2s infinite alternate; margin-top: 15px; }
+    @keyframes pulseGlow { from { text-shadow: 0 0 20px #fbc2eb, 0 0 40px #a6c1ee; transform: scale(1); } to { text-shadow: 0 0 30px #fbc2eb, 0 0 60px #a6c1ee, 0 0 80px #fff; transform: scale(1.05); } }
+
+    .cine-particle { position: absolute; background: #fff; border-radius: 50%; box-shadow: 0 0 10px #fff; opacity: 0; }
+    
+    .cinematic-bg-dark { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); z-index: 5; opacity: 0; pointer-events: none; transition: opacity 2s ease; }
+    .cinematic-bg-dark.active { opacity: 1; pointer-events: none; }
+
+    /* CAKE ART CSS */
+    .cake-sticky-viewport { position: sticky; top: 0; left: 0; width: 100%; height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; }
+    #cake-wrapper { position: relative; width: 350px; height: 350px; display: flex; opacity: 0; transform: translateY(150px); margin-top: 50px; }
+    #cake-knife { position: absolute; width: 6px; height: 180px; background: linear-gradient(to right, #e0e0e0, #fff, #b0b0b0); border-radius: 0 0 5px 5px; top: -300px; left: 50%; transform: translateX(-50%); z-index: 10; box-shadow: -2px 5px 10px rgba(0,0,0,0.3); opacity: 0; }
+    #cake-knife::after { content: ''; position: absolute; top: 0; left: -4px; width: 14px; height: 40px; background: #333; border-radius: 5px; box-shadow: inset 0 2px 5px rgba(255,255,255,0.4); }
+    #cake-final-text { position: absolute; opacity: 0; transform: scale(0.5); text-align: center; width: 100%; top: 15%; z-index: 20; pointer-events: none; }
+
+    .bounce-down { animation: bounceDown 2s infinite; }
+    @keyframes bounceDown {
+      0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+      40% { transform: translateY(10px); }
+      60% { transform: translateY(5px); }
+    }
+
+    .flower-border-box {
+      position: relative;
+      background: #fff;
+      padding: 15px;
+      border-radius: 12px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+      max-width: 95%;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 20px;
+    }
+    .flower-border-box::before {
+      content: "";
+      position: absolute;
+      top: -25px; left: -25px; right: -25px; bottom: -25px;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='45' height='45' viewBox='0 0 45 45'%3E%3Ctext x='22.5' y='32' font-size='28' text-anchor='middle'%3E%F0%9F%8C%B8%3C/text%3E%3C/svg%3E") repeat;
+      z-index: -1;
+      border-radius: 25px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      border: 3px solid #ffccdd;
+      animation: gentleSway 4s ease-in-out infinite alternate;
+    }
+    @keyframes gentleSway {
+      from { transform: scale(1); }
+      to { transform: scale(1.02); }
+    }
+    .flower-border-box img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: calc(90vh - 100px);
+      object-fit: contain;
+      border-radius: 8px;
+    }
+    .preserved-note-text {
+      font-family: 'Dancing Script', cursive;
+      font-size: 2.2rem;
+      color: #c95982;
+      margin-bottom: 12px;
+      text-align: center;
+      font-weight: 700;
+      text-shadow: 1px 1px 0px rgba(0,0,0,0.05);
+    }
+  </style>
+</head>
+<body>
+  
+  <div class="hearts-bg" id="hearts-container"></div>
+  <audio id="bg-audio" src="https://actions.google.com/sounds/v1/water/waves_crashing_on_rock_beach.ogg" loop></audio>
+  <audio id="cut-audio" src="https://actions.google.com/sounds/v1/cartoon/magic_chime.ogg"></audio>
+
+  <div class="app-container">
+
+    <!-- PAGE 1 -->
+    <div class="page active" id="page-1">
+      <h1 class="cursive-title">Hey Niyatee 👋</h1>
+      <div style="min-height: 80px; font-size: 1.2rem; font-weight: 300; color: #fff; max-width: 80%; margin-top: 1rem;">
+        <span id="typewriter-text"></span><span class="typewriter-cursor"></span>
+      </div>
+      <button class="glow-btn" id="btn-enter" onclick="nextPage(2)" style="opacity: 0;">Enter Your Birthday Surprise →</button>
+      <button class="glow-btn" id="btn-secret" onclick="openSecret()" style="display: none; opacity: 0; margin-top: 1rem; background: rgba(255,100,100,0.3); border-color: rgba(255,100,100,0.5);">Unlock Secret Message 💌</button>
+    </div>
+
+    <!-- PAGE 2 -->
+    <div class="page" id="page-2">
+      <h2 style="font-size: 2rem; color: #fff; text-shadow: 0 2px 4px rgba(0,0,0,0.1); margin-bottom: 2rem;">Things I Appreciate About You</h2>
+      <div style="display: flex; flex-direction: column; gap: 1rem; width: 100%;" id="reasons-list">
+        <!-- populated by js -->
+      </div>
+      <button class="glow-btn" onclick="nextPage(3)" style="margin-top: 2rem;">Continue →</button>
+    </div>
+
+    <!-- PAGE 3 -->
+    <div class="page" id="page-3">
+      <h2 style="font-size: 1.8rem; color: #fff; margin-bottom: 2rem; text-shadow: 0 2px 4px rgba(0,0,0,0.1);">Click to Unlock a Random Memory</h2>
+      <button class="memory-btn" onclick="showMemory()">🎁 Show Memory</button>
+      <div id="memory-display" class="glass-panel" style="min-height:80px; width:100%; display:none; font-size: 1.2rem; align-items:center; justify-content:center;"></div>
+      <button class="glow-btn" id="btn-p3-next" onclick="nextPage(4)" style="display: none;">One More Thing →</button>
+    </div>
+
+    <!-- PAGE 4 -->
+    <div class="page" id="page-4">
+      <img src="my avatar.jpeg" alt="My Avatar" style="width: 80px; height: 80px; border-radius: 50%; object-fit: cover; margin-bottom: 1rem; border: 2px solid white; box-shadow: 0 4px 10px rgba(0,0,0,0.2);">
+      <h2 style="font-size: 1.8rem; color: #fff; text-shadow: 0 2px 4px rgba(0,0,0,0.1);">Talk to Future Me</h2>
+      <p style="color: rgba(255,255,255,0.9); font-size: 0.9rem; margin-bottom: 1rem;">I couldn't be there in every moment, so I built something that can.</p>
+      
+      <div class="glass-panel chat-container">
+        <div class="chat-messages" id="chat-messages">
+          <div class="msg msg-bot">Hi Niyatee, I'm Ayush-from-the-future. He asked me to make sure you smile today.</div>
+        </div>
+        <div class="chat-actions" id="chat-actions">
+          <button class="chat-action-btn" onclick="sendChat('I\'m sad')">I'm sad</button>
+          <button class="chat-action-btn" onclick="sendChat('Tell me a joke')">Tell me a joke</button>
+          <button class="chat-action-btn" onclick="sendChat('Why am I special?')">Why am I special?</button>
+          <button class="chat-action-btn" onclick="sendChat('Motivation')">Motivation</button>
+        </div>
+      </div>
+      <button class="glow-btn" id="btn-p4-next" onclick="nextPage(5)" style="display: none;">Final Surprise →</button>
+    </div>
+
+    <div class="cinematic-bg-dark" id="cinematic-bg"></div>
+
+    <!-- PAGE 5: Cinematic -->
+    <div class="cinematic-page" id="page-5">
+      <div style="padding: 30vh 0 30vh 0; width: 100%; max-width: 800px; margin: 0 auto; display: flex; flex-direction: column; align-items: center;">
+        <div class="cinematic-part" style="font-size: 2.5rem; line-height: 1.4;">
+          Wait... today you're the main character,<br>so there's something I want to tell you.
+        </div>
+        <div class="cinematic-part" style="font-size: 2.5rem;">Wait...</div>
+        <div class="cinematic-part" style="font-size: 2.5rem;">Before you continue...</div>
+        <div class="cinematic-part spotlight" style="font-size: 3rem;">
+          Today,<br>
+          <div class="glowing-you">YOU</div>
+          are the main character.
+        </div>
+        <div class="cinematic-part">The laughs you created.</div>
+        <div class="cinematic-part">The kindness you gave.</div>
+        <div class="cinematic-part">The memories you made.</div>
+        <div class="cinematic-part">They all matter.</div>
+        <div class="cinematic-part spotlight" style="font-size: 2.2rem; font-weight: 500;">And today…<br>the universe celebrates YOU.</div>
+        <div class="cinematic-part" style="min-height: 40vh;">
+          <button class="glow-btn" onclick="nextPage(6)" style="font-size: 1.3rem; padding: 15px 40px; background: rgba(255,255,255,0.1);">Celebrate 🎉</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAGE 6: Cake Scrub Animation -->
+    <div class="scrolling-page" id="page-6">
+      <div style="height: 400vh; position: relative; width: 100%;">
+        
+        <div class="cake-sticky-viewport">
+          <!-- Final card -->
+          <div id="cake-final-text" style="display: flex; flex-direction: column; align-items: center; gap: 1rem;">
+             <h1 class="cursive-title" style="margin-bottom: 1rem;">Happy Birthday, Niyatee 🎂</h1>
+             <div class="glass-panel" style="font-size: 1.1rem; line-height: 1.6; max-width: 90%;">
+               <p style="margin-bottom: 1rem; color:#fff;">I didn't have photos to make memories,<br>so I made something better.</p>
+               <p style="margin-bottom: 1rem; color:#fff;">A small space on the internet<br>that exists only for you.</p>
+               <p style="font-weight: 600; color:#fff;">Thank you for being my best friend,<br>for staying,<br>for understanding,<br>and for being wonderfully YOU.</p>
+             </div>
+             <button class="glow-btn" onclick="openPopup()" style="background: rgba(255,255,255,0.35); pointer-events: auto;">Press When You Need a Smile ❤️</button>
+          </div>
+
+          <!-- The Cake Sequence -->
+          <div id="cake-video-wrapper" style="width: 100%; max-width: 500px; display: flex; justify-content: center; align-items: center; margin-top: 50px; z-index: 10;">
+            <img id="cake-sequence-img" src="birthday cake/ezgif-frame-001.jpg" style="width: 100%; height: auto; border-radius: 15px; box-shadow: 0 10px 40px rgba(0,0,0,0.6); opacity: 0; transform: translateY(150px); transition: opacity 0.5s;">
+          </div>
+          
+          <!-- Scroll instruction -->
+          <div id="scroll-instruction" style="position: absolute; bottom: 8%; display: flex; flex-direction: column; align-items: center; gap: 8px; color: #fff; font-size: 1.2rem; opacity: 1; transition: opacity 0.3s; z-index: 30; text-shadow: 0 2px 4px rgba(0,0,0,0.5); pointer-events: none;">
+            <span>Scroll down</span>
+            <div class="bounce-down" style="font-size: 1.5rem;">↓</div>
+          </div>
+          
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="popup" id="popup" onclick="closePopup()">
+    <div class="glass-panel" id="popup-text" style="background: rgba(255,255,255,0.9); color: var(--primary-purple); font-size: 1.5rem; font-weight: bold; text-align: center; box-shadow: 0 20px 40px rgba(0,0,0,0.2); padding: 2rem 3rem;" onclick="event.stopPropagation()">
+      Someone believes in you. Always.
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <script>
+    // Audio trigger
+    let audioStarted = false;
+
+    // Page logic
+    function nextPage(pageNum) {
+      if(!audioStarted && pageNum === 2) {
+        document.getElementById('bg-audio').volume = 0.3;
+        document.getElementById('bg-audio').play().catch(e => console.log('Audio error', e));
+        audioStarted = true;
+      }
+      document.querySelectorAll('.page, .cinematic-page, .scrolling-page').forEach(p => {
+        p.classList.remove('active');
+        setTimeout(() => p.style.display = 'none', 600);
+      });
+      
+      const next = document.getElementById(`page-${pageNum}`);
+      setTimeout(() => {
+        next.style.display = (next.classList.contains('cinematic-page') || next.classList.contains('scrolling-page')) ? 'block' : 'flex';
+        setTimeout(() => next.classList.add('active'), 50);
+        
+        if(pageNum === 2) loadReasons();
+        if(pageNum === 5) startCinematic();
+        if(pageNum === 6) startCakeSequence();
+      }, 600);
+    }
+
+    function startCinematic() {
+      document.getElementById('cinematic-bg').classList.add('active');
+      
+      const cineBg = document.getElementById('cinematic-bg');
+      for(let i=0; i<30; i++) {
+        let p = document.createElement('div');
+        p.className = 'cine-particle';
+        p.style.left = `${Math.random() * 100}%`;
+        p.style.bottom = `-${Math.random() * 20}vh`;
+        p.style.width = p.style.height = `${Math.random() * 4 + 2}px`;
+        p.style.animation = `floatUp ${Math.random() * 10 + 10}s linear infinite`;
+        p.style.animationDelay = `${Math.random() * 5}s`;
+        cineBg.appendChild(p);
+      }
+
+      let aud = document.getElementById('bg-audio');
+      if(aud) {
+        let volInterval = setInterval(() => {
+          if(aud.volume < 0.6) aud.volume = Math.min(0.6, aud.volume + 0.05);
+          else clearInterval(volInterval);
+        }, 300);
+      }
+
+      const page5 = document.getElementById('page-5');
+      const parts = document.querySelectorAll('.cinematic-part');
+      
+      function checkVisible() {
+        const threshold = window.innerHeight * 0.85;
+        parts.forEach(part => {
+          const rect = part.getBoundingClientRect();
+          if(rect.top < threshold) {
+            part.classList.add('visible');
+          }
+        });
+      }
+      
+      page5.addEventListener('scroll', checkVisible);
+      setTimeout(checkVisible, 300);
+    }
+
+    // Floating Hearts Setup
+    const heartsContainer = document.getElementById('hearts-container');
+    for(let i=0; i<15; i++) {
+      const heart = document.createElement('div');
+      heart.className = 'heart-particle';
+      heart.innerHTML = '❤️';
+      heart.style.left = `${Math.random() * 100}%`;
+      heart.style.fontSize = `${Math.random() * 15 + 10}px`;
+      heart.style.animationDuration = `${Math.random() * 10 + 15}s`;
+      heart.style.animationDelay = `${Math.random() * 15}s`;
+      heartsContainer.appendChild(heart);
+    }
+
+    // Visitor Tracking
+    let visits = parseInt(localStorage.getItem('niyatee_visits') || '0');
+    visits++;
+    localStorage.setItem('niyatee_visits', visits);
+
+    let text = "This site is specially made for you by someone you don't deserve.";
+
+    // Typewriter
+    const tw = document.getElementById('typewriter-text');
+    let idx = 0;
+    const typing = setInterval(() => {
+      tw.innerHTML += text.charAt(idx);
+      idx++;
+      if (idx === text.length) {
+        clearInterval(typing);
+        setTimeout(() => {
+          document.getElementById('btn-enter').style.opacity = '1';
+          if(visits === 2 || visits === 3) {
+            document.getElementById('btn-secret').style.display = 'inline-flex';
+            setTimeout(() => document.getElementById('btn-secret').style.opacity = '1', 10);
+          }
+        }, 500);
+      }
+    }, 60);
+
+    // Page 2: Reasons
+    const reasons = [
+      "You make ordinary days feel interesting.",
+      "You listen even when I talk nonsense.",
+      "Your laugh should honestly be protected by law.",
+      "You care more than you show.",
+      "Life feels lighter when you're around.",
+      "You make people feel safe."
+    ];
+    function loadReasons() {
+      const list = document.getElementById('reasons-list');
+      if (list.children.length > 0) return;
+      reasons.forEach((r, i) => {
+        setTimeout(() => {
+          const div = document.createElement('div');
+          div.className = 'glass-panel';
+          div.style.textAlign = 'left';
+          div.style.animation = 'popIn 0.5s ease forwards';
+          div.innerText = '• ' + r;
+          list.appendChild(div);
+        }, i * 300);
+      });
+    }
+
+    // Page 3: Random Memory
+    const memories = [
+      "Remember when we laughed for no reason?",
+      "The walk after school and board exam we used to have with full funny conversation.",
+      "The time you helped me without realizing it.",
+      "When everything was boring but we still had fun.",
+      "The moment I realized you're truly special.",
+      "Our stupid but unforgettable conversations.",
+      "The day we couldn't stop laughing."
+    ];
+    let lastMem = "";
+    function showMemory() {
+      let m;
+      do { m = memories[Math.floor(Math.random() * memories.length)]; } while (m === lastMem);
+      lastMem = m;
+      const display = document.getElementById('memory-display');
+      display.style.display = 'flex';
+      display.style.animation = 'none';
+      void display.offsetWidth; // trigger reflow
+      display.style.animation = 'popIn 0.3s ease forwards';
+      display.innerText = '"' + m + '"';
+      document.getElementById('btn-p3-next').style.display = 'inline-flex';
+    }
+
+    // Page 4: Chatbot
+    const qa = {
+      "I'm sad": "Bad days are temporary. You aren't.",
+      "Tell me a joke": "You survived me as a best friend. That's impressive.",
+      "Why am I special?": "Because you make people feel understood.",
+      "Motivation": "Someone believes in you more than you know."
+    };
+    function sendChat(q) {
+      const msgs = document.getElementById('chat-messages');
+      const u = document.createElement('div');
+      u.className = 'msg msg-user';
+      u.innerText = q;
+      msgs.appendChild(u);
+      msgs.scrollTop = msgs.scrollHeight;
+
+      setTimeout(() => {
+        const b = document.createElement('div');
+        b.className = 'msg msg-bot';
+        b.innerText = qa[q];
+        msgs.appendChild(b);
+        msgs.scrollTop = msgs.scrollHeight;
+        document.getElementById('btn-p4-next').style.display = 'inline-flex';
+      }, 800);
+    }
+
+    let cutSoundPlayed = false;
+    let cakeScrollHandlerBound = false;
+
+    function startCakeSequence() {
+      document.getElementById('cinematic-bg').classList.remove('active');
+      let aud = document.getElementById('bg-audio');
+      if (aud) {
+        let volInterval = setInterval(() => {
+          if(aud.volume > 0.2) aud.volume = Math.max(0.2, aud.volume - 0.05);
+          else clearInterval(volInterval);
+        }, 300);
+      }
+
+      if(!cakeScrollHandlerBound) {
+        // Preload video frames
+        const cakeFrames = [];
+        for(let i=1; i<=48; i++) {
+           const img = new Image();
+           img.src = `birthday cake/ezgif-frame-${i.toString().padStart(3, '0')}.jpg`;
+           cakeFrames.push(img);
+        }
+
+        const page6 = document.getElementById('page-6');
+        const seqImg = document.getElementById('cake-sequence-img');
+        const finalText = document.getElementById('cake-final-text');
+        
+        page6.addEventListener('scroll', () => {
+          const st = page6.scrollTop;
+          const sh = page6.scrollHeight - page6.clientHeight || 1;
+          let p = st / sh;
+          if (p < 0) p = 0;
+          if (p > 1) p = 1;
+
+          // Fade out scroll instruction
+          const scrollInst = document.getElementById('scroll-instruction');
+          if (scrollInst) {
+            scrollInst.style.opacity = p > 0.8 ? 0 : 1;
+          }
+
+          // Fade image in (0 to 0.1)
+          let opacityImg = p / 0.1;
+          if(opacityImg > 1) opacityImg = 1;
+          let translateImg = 150 - (150 * opacityImg);
+          seqImg.style.opacity = opacityImg;
+          seqImg.style.transform = `translateY(${translateImg}px)`;
+
+          // Map scroll 0.1 -> 0.8 to frame 1 -> 48
+          let frameProgress = (p - 0.1) / 0.7;
+          if(frameProgress < 0) frameProgress = 0;
+          if(frameProgress > 1) frameProgress = 1;
+
+          if (frameProgress > 0) {
+              let frameIndex = Math.floor(frameProgress * 47) + 1;
+              seqImg.src = cakeFrames[frameIndex - 1].src;
+          }
+
+          // Trigger Sound (approx frame 24 / midway)
+          if(frameProgress > 0.5 && !cutSoundPlayed) {
+              const cutAudio = document.getElementById('cut-audio');
+              cutAudio.volume = 0.8;
+              cutAudio.play().catch(e => console.log(e));
+              cutSoundPlayed = true;
+          } else if(frameProgress < 0.4) {
+              cutSoundPlayed = false;
+          }
+
+          // Text & Confetti (0.8 to 1.0)
+          let textOp = 0;
+          let textScale = 0.5;
+          if (p > 0.8) {
+             textOp = (p - 0.8) / 0.2;
+             textScale = 0.5 + (0.5 * textOp);
+             
+             if (Math.random() > 0.85) {
+                 confetti({ particleCount: 3, angle: 60, spread: 55, origin: { x: 0 }, colors: ['#ffb7b2', '#e2f0cb', '#b5ead7', '#c7ceea'], zIndex: 100 });
+                 confetti({ particleCount: 3, angle: 120, spread: 55, origin: { x: 1 }, colors: ['#ffb7b2', '#e2f0cb', '#b5ead7', '#c7ceea'], zIndex: 100 });
+             }
+          }
+          finalText.style.opacity = textOp;
+          finalText.style.transform = `scale(${textScale})`;
+        });
+        cakeScrollHandlerBound = true;
+      }
+    }
+
+    function openPopup() { 
+      const popupText = document.getElementById('popup-text');
+      popupText.style.background = 'rgba(255,255,255,0.9)';
+      popupText.style.boxShadow = '0 20px 40px rgba(0,0,0,0.2)';
+      popupText.style.padding = '2rem 3rem';
+      popupText.innerHTML = "Someone believes in you. Always.";
+      const p = document.getElementById('popup');
+      p.style.display = 'flex';
+      setTimeout(() => p.style.opacity = '1', 10);
+    }
+
+    function openSecret() {
+      const popupText = document.getElementById('popup-text');
+      
+      if (visits === 3) {
+        popupText.style.background = 'rgba(255,255,255,0.95)';
+        popupText.style.boxShadow = '0 20px 40px rgba(0,0,0,0.3)';
+        popupText.style.padding = '2rem 3rem';
+        popupText.innerHTML = `you're back and i'eve 1 more secret for you<br><br><span style="font-size: 1.8rem; color: #d85a8a; font-weight: bold;">"khaich nahi ahe abhyas kar aata "</span>`;
+      } else {
+        popupText.style.background = 'transparent';
+        popupText.style.boxShadow = 'none';
+        popupText.style.padding = '0';
+        popupText.innerHTML = `
+          <div class="flower-border-box">
+            <div class="preserved-note-text">I've still preserved your note ❤️</div>
+            <img src="note.png" alt="Secret Note">
+          </div>
+        `;
+      }
+      
+      const p = document.getElementById('popup');
+      p.style.display = 'flex';
+      setTimeout(() => p.style.opacity = '1', 10);
+    }
+    function closePopup() {
+      const p = document.getElementById('popup');
+      p.style.opacity = '0';
+      setTimeout(() => p.style.display = 'none', 300);
+    }
+  </script>
+</body>
+</html>
